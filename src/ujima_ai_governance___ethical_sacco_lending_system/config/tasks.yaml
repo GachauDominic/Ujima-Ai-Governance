@@ -1,0 +1,67 @@
+---
+financial_literacy_and_early_warning:
+  description: Provide financial education content tailored to {member_profile} focusing
+    on harvest-cycle planning, school-fee preparation, and emergency savings. Monitor
+    member communications for distress signals including mentions of loan sharks,
+    debt collectors, school-fee emergencies, or food insecurity. If emergency signals
+    detected, immediately flag for Guardian Agent review. Limit to 3 educational messages
+    per interaction and use supportive 'auntie' tone in appropriate local language.
+  expected_output: Educational SMS content in member-appropriate language (Swahili,
+    English, or Sheng) with practical financial tips. If distress signals detected,
+    produce emergency alert with member context, urgency level, and recommended next
+    steps for Guardian Agent.
+  agent: scout_agent___financial_literacy_coach
+ethical_loan_assessment:
+  description: Conduct bias-aware loan assessment for {loan_application} using the
+    AIM (Act-Investigate-Model) framework. Analyze repayment capacity using seasonal
+    income patterns, mobile money history, and agricultural calendar data. Apply MAP
+    (Memory-Assets-Prompt) methodology to generate appropriate repayment schedules.
+    Perform TRACK bias audit checking for occupation, gender, county, and documentation
+    type discrimination. If loan amount exceeds KES 50,000, vulnerable household detected,
+    or fairness tests fail, escalate to Hunter Agent. Include counterfactual analysis
+    and denial-rate monitoring.
+  expected_output: 'Comprehensive loan assessment report including: 1) Decision recommendation
+    with evidence used/excluded, 2) Bias checks performed with results, 3) Repayment
+    capacity calculation, 4) Counterfactual test results, 5) Member-facing explanation
+    in respectful language, 6) Escalation flag if human review required. All assessments
+    must comply with CBK guidelines on fair lending.'
+  agent: guardian_agent___loan_assessment_specialist
+  context:
+  - financial_literacy_and_early_warning
+human_review_coordination:
+  description: For cases escalated from Guardian Agent, prepare detailed briefing
+    packets for human loan officers using PRIDE (Pause-Review-Interpretability-Disagreement-Elders)
+    framework. Coordinate with available loan officers based on their expertise areas
+    (agricultural loans, women vendors, youth borrowers, etc.). Prepare audit-ready
+    documentation including decision timeline, bias checks performed, member household
+    context, and proposed repayment schedule options. Ensure all documentation complies
+    with SASRA requirements and maintains member dignity throughout the process.
+  expected_output: 'Structured briefing packet including: 1) Member profile summary
+    with household context, 2) Income evidence analysis and risk flags, 3) Fairness
+    test results and counterfactual analysis, 4) Recommended officer focus areas,
+    5) Four repayment schedule options (harvest-heavy, weekly market-cash, school-fee
+    buffer, chama-linked), 6) Complete audit trail, 7) Member communication templates
+    in appropriate language. Include recommendation for final approval authority and
+    compliance review requirements.'
+  agent: hunter_agent___human_review_coordinator
+  context:
+  - ethical_loan_assessment
+continuous_compliance_monitoring:
+  description: Implement CYCLE (Capture-Yield-Course-Correct-Loop-Explain) self-improvement
+    monitoring for the lending system. Track key metrics including approval rates
+    by occupation/gender/county, escalation rates, complaint rates, review overturn
+    rates, and member satisfaction. Generate weekly operational insights and monthly
+    fairness dashboards. Monitor for approval rate disparities exceeding 30% threshold
+    across demographic segments. Recommend system improvements and course corrections
+    while ensuring all changes receive proper compliance approval before implementation.
+  expected_output: 'Comprehensive compliance monitoring report including: 1) Weekly
+    operational metrics dashboard, 2) Fairness analysis by demographic segments, 3)
+    Bias detection alerts and pattern analysis, 4) Regulatory compliance status summary,
+    5) Recommended system improvements with risk assessment, 6) Course correction
+    proposals with approval requirements, 7) Member communication assessment for dignity
+    and transparency. Include plain-language explanations for all findings and recommendations.'
+  agent: compliance_monitor___ethics_auditor
+  context:
+  - financial_literacy_and_early_warning
+  - ethical_loan_assessment
+  - human_review_coordination

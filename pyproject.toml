@@ -1,0 +1,27 @@
+[project]
+name = "ujima_ai_governance___ethical_sacco_lending_system"
+version = "0.1.0"
+description = "ujima_ai_governance___ethical_sacco_lending_system using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[file-processing,litellm,tools]==1.14.4",
+]
+
+[project.scripts]
+ujima_ai_governance___ethical_sacco_lending_system = "ujima_ai_governance___ethical_sacco_lending_system.main:run"
+run_crew = "ujima_ai_governance___ethical_sacco_lending_system.main:run"
+train = "ujima_ai_governance___ethical_sacco_lending_system.main:train"
+replay = "ujima_ai_governance___ethical_sacco_lending_system.main:replay"
+test = "ujima_ai_governance___ethical_sacco_lending_system.main:test"
+run_with_trigger = "ujima_ai_governance___ethical_sacco_lending_system.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+
+[tool.uv]
+override-dependencies = ["litellm<=1.82.6"]
