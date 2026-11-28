@@ -1,9 +1,10 @@
 import os
 
+
 from crewai import LLM
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
-from crewai_tools import SerperDevTool
+
 
 
 
@@ -24,6 +25,7 @@ class UjimaAiGovernanceEthicalSaccoLendingSystemCrew:
             
             
             tools=[],
+
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -51,6 +53,7 @@ class UjimaAiGovernanceEthicalSaccoLendingSystemCrew:
             
             
             tools=[],
+
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -78,6 +81,7 @@ class UjimaAiGovernanceEthicalSaccoLendingSystemCrew:
             
             
             tools=[],
+
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -105,6 +109,7 @@ class UjimaAiGovernanceEthicalSaccoLendingSystemCrew:
             
             
             tools=[],
+
             reasoning=False,
             max_reasoning_attempts=None,
             inject_date=True,
@@ -172,7 +177,7 @@ class UjimaAiGovernanceEthicalSaccoLendingSystemCrew:
             process=Process.sequential,
             verbose=True,
 
-            chat_llm=LLM(model="openai/gpt-4o-mini"),
+            chat_llm=LLM(model="openai/gpt-4o"),
         )
 
 
